@@ -13,6 +13,7 @@ import (
 	"github.com/gin-contrib/secure" // Security headers middleware
 	"golang.org/x/time/rate"        // Rate limiting package
 	"youvies-backend/database"
+	"youvies-backend/utils"
 )
 
 var rateLimiters = make(map[string]*rate.Limiter)
@@ -24,6 +25,9 @@ func main() {
 	err := godotenv.Load()
 	if err != nil {
 		log.Printf("Error loading .env file: %v", err)
+	}
+	if err := utils.LoadJWTKey(); err != nil {
+		log.Fatal(err)
 	}
 
 	// Create a new Gin router

@@ -10,6 +10,7 @@ services:
       - PORT=5000
       - POSTGRES_URI=${POSTGRES_URI}
       - CRON_TIME=${CRON_TIME}
+      - JWT_SECRET=${JWT_SECRET}
     dns:
       - 8.8.8.8
       - 8.8.4.4
